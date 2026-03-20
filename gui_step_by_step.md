@@ -82,31 +82,8 @@ The tab sequence follows this order:
 - **Tasks to Execute**: Select which analytical tasks to perform
 - **Matlab Script**: Review and customize the generated code
 
-Each tab contains forms that are automatically populated with default values and can be modified according to your analysis needs. The GUI maintains your settings across sessions when using `gui.resume` instead of `gui.start`.
+Each tab contains forms that are automatically populated with default values and can be modified according to your analysis needs. The GUI maintains your settings across sessions when using `gui.resume` instead of `gui.start`. Each tab has its own "Your notes" place where the user can store (permanently) their notes, comments, explanatory messages for other users of that model, etc.
 
-## Details of the GUI
-
-The GUI operates as a form-based interface that generates Matlab scripts using the BEAR Toolbox. Key technical details:
-
-**Architecture**: The GUI uses JSON configuration files stored in `forms/` subdirectories to define interface elements. Each tab corresponds to a specific aspect of VAR model configuration.
-
-**File Management**: When you run `gui.start`, it recreates local configuration files in your working directory:
-- `forms/`: JSON files containing your current settings
-- `tables/`: Spreadsheet-like data for restrictions and conditioning
-- `html/`: Generated web interface files
-
-**Script Generation**: The GUI assembles your choices into a complete Matlab script using the `+scripter` package functions. This includes:
-- Data loading and preprocessing code
-- Model estimation setup
-- Task execution commands
-- Output and visualization specifications
-
-**Web Interface**: The GUI opens in Matlab's built-in web browser, allowing for a modern HTML-based interface while maintaining integration with the Matlab environment.
-
-## Your Notes
-
-A workspace for recording your own observations, parameter choices, and
-modeling decisions throughout the analysis.
 
 ## Reduced-Form Estimation
 
@@ -385,3 +362,22 @@ The generated script serves as both a complete implementation of your analysis a
 *This guide is designed to be expanded with detailed instructions for each
 section. Each tab contains specific settings and options that will be
 documented step-by-step.*
+
+## Details of the GUI
+
+The GUI operates as a form-based interface that generates Matlab scripts using the BEAR Toolbox. Key technical details:
+
+**Architecture**: The GUI uses JSON configuration files stored in `forms/` subdirectories to define interface elements. Each tab corresponds to a specific aspect of VAR model configuration.
+
+**File Management**: When you run `gui.start`, it recreates local configuration files in your working directory:
+- `forms/`: JSON files containing your current settings
+- `tables/`: Spreadsheet-like data for restrictions and conditioning
+- `html/`: Generated web interface files
+
+**Script Generation**: The GUI assembles your choices into a complete Matlab script using the `+scripter` package functions. This includes:
+- Data loading and preprocessing code
+- Model estimation setup
+- Task execution commands
+- Output and visualization specifications
+
+**Web Interface**: The GUI opens in Matlab's built-in web browser, allowing for a modern HTML-based interface while maintaining integration with the Matlab environment.
