@@ -1,5 +1,5 @@
 # BEARX Toolbox Wiki
 
-- [[Home]]
-- [[gui_step_by_step|BEAR Toolbox GUI: Step-by-Step Guide]]
-- [[reduced_form_estimators|Reduced-Form Estimators in BEAR]]
+- [Home](Home)
+- [BEAR Toolbox GUI: Step-by-Step Guide](gui_step_by_step)
+- [Reduced-Form Estimators in BEAR](reduced_form_estimators)
