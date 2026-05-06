@@ -1,16 +1,30 @@
 # BEAR Toolbox GUI: Step-by-Step Guide
 
+## Table of Contents
+
+- [Introduction](#introduction)
+- [Getting Started](#getting-started)
+- [Welcome to BEAR GUI](#welcome-to-bear-gui)
+- [Reduced-Form Estimation](#reduced-form-estimation)
+- [Input Data](#input-data)
+- [Meta Information](#meta-information)
+- [Dummy Observations](#dummy-observations)
+- [Structural Identification](#structural-identification)
+- [Tasks to Execute](#tasks-to-execute)
+- [Matlab Script](#matlab-script)
+- [Details of the GUI](#details-of-the-gui)
+
 ## Introduction
 
-The BEAR Toolbox Graphical User Interface provides an intuitive way to configure
-various vector autoregressive (VAR) models by allowing users to select the type
-of model, input data, tasks to execute, identification schemes, and other
-specifications through an easy-to-use interface. The GUI then auto-generates
-the corresponding Matlab script using the BEARX Toolbox, which can be opened,
-viewed, executed, and even edited by the user.
+The BEAR Toolbox Graphical User Interface provides an intuitive way to
+configure various vector autoregressive (VAR) models by allowing users to
+select the type of model, input data, tasks to execute, identification schemes,
+and other specifications through an easy-to-use interface. The GUI then
+auto-generates the corresponding Matlab script using the BEARX Toolbox, which
+can be opened, viewed, executed, and even edited by the user.
 
-BEARX is an extended new version of the original BEAR Toolbox (version 5).
-It adds a new CLI (command-line interface, a text-based way to work with the
+BEARX is an extended new version of the original BEAR Toolbox (version 5). It
+adds a new CLI (command-line interface, a text-based way to work with the
 toolbox by typing commands) and a new GUI, while the original BEAR remains
 available as before.
 
@@ -20,7 +34,12 @@ transparent approach allows users to understand exactly what code is being
 executed and serves as an educational tool for learning VAR modeling with the
 BEARX Toolbox.
 
-The GUI follows a logical progression: **first you must select your reduced-form estimator** (as this choice determines what options are available in other tabs), then specify your data and meta information, configure dummy observations and identification, define tasks to execute, and finally generate a Matlab script that implements your complete model specification and can be customized as needed.
+The GUI follows a logical progression: **first you must select your
+reduced-form estimator** (as this choice determines what options are available
+in other tabs), then specify your data and meta information, configure dummy
+observations and identification, define tasks to execute, and finally generate
+a Matlab script that implements your complete model specification and can be
+customized as needed.
 
 ## Getting Started
 
@@ -68,28 +87,42 @@ addpath your/path/to/bearx-toolbox/tbx/gui
 
 ## Welcome to BEAR GUI
 
-The BEAR GUI home page provides an overview of the workflow and navigation between different configuration tabs. The interface is organized into a logical sequence that guides you through the complete model setup process.
+The BEAR GUI home page provides an overview of the workflow and navigation
+between different configuration tabs. The interface is organized into a logical
+sequence that guides you through the complete model setup process.
 
-**IMPORTANT: Start with the Reduced-Form Estimation tab first**, as your choice of estimator affects what options are available and required in the other tabs.
+**IMPORTANT: Start with the Reduced-Form Estimation tab first**, as your choice
+of estimator affects what options are available and required in the other tabs.
 
 The tab sequence follows this order:
 
-- **Reduced-Form Estimation**: Select and configure the VAR model type (MUST BE DONE FIRST)
+- **Reduced-Form Estimation**: Select and configure the VAR model type (MUST
+  BE DONE FIRST)
 - **Input Data**: Configure your time series dataset and data sources
 - **Meta Information**: Define project metadata and output settings
 - **Dummy Observations**: Set up prior information and dummy variables
-- **Structural Identification**: Choose identification schemes for structural analysis
+- **Structural Identification**: Choose identification schemes for structural
+  analysis
 - **Tasks to Execute**: Select which analytical tasks to perform
 - **Matlab Script**: Review and customize the generated code
 
-Each tab contains forms that are automatically populated with default values and can be modified according to your analysis needs. The GUI maintains your settings across sessions when using `gui.resume` instead of `gui.start`. Each tab has its own "Your notes" place where the user can store (permanently) their notes, comments, explanatory messages for other users of that model, etc.
+Each tab contains forms that are automatically populated with default values
+and can be modified according to your analysis needs. The GUI maintains your
+settings across sessions when using `gui.resume` instead of `gui.start`. Each
+tab has its own "Your notes" place where the user can store (permanently) their
+notes, comments, explanatory messages for other users of that model, etc.
 
 
 ## Reduced-Form Estimation
 
-**IMPORTANT: This should be your first step in configuring the GUI.** Your choice of reduced-form estimator determines what options are available and required in all other tabs (dummy observations, identification methods, and tasks).
+**IMPORTANT: This should be your first step in configuring the GUI.** Your
+choice of reduced-form estimator determines what options are available and
+required in all other tabs (dummy observations, identification methods, and
+tasks).
 
-This section allows you to select the estimation method for your VAR model. The BEAR Toolbox offers a comprehensive range of estimators organized into several categories:
+This section allows you to select the estimation method for your VAR model.
+The BEAR Toolbox offers a comprehensive range of estimators organized into
+several categories:
 
 **Plain Estimators**:
 - **Ordinary**: Ordinary Least Squares (OLS) estimation
@@ -122,16 +155,20 @@ This section allows you to select the estimation method for your VAR model. The 
 - **Threshold**: VAR with threshold-based regime switching
 - **MixedFrequency**: Mixed-frequency VAR for datasets with different sampling frequencies
 
-Once you select an estimator, additional configuration options specific to that method will become available in subsequent forms. More importantly, your estimator choice determines:
+Once you select an estimator, additional configuration options specific to
+that method will become available in subsequent forms. More importantly, your
+estimator choice determines:
 - Which dummy observation types are compatible and available
 - Which structural identification methods can be used
 - Which analytical tasks (forecasting, structural analysis) are possible
 
-For this reason, it's essential to select your estimator before configuring the other tabs.
+For this reason, it's essential to select your estimator before configuring the
+other tabs.
 
 ## Input Data
 
-The Input Data tab allows you to specify the source of your time series data and configure how it should be loaded:
+The Input Data tab allows you to specify the source of your time series data
+and configure how it should be loaded:
 
 **Supported File Formats**:
 - Excel files (`.xlsx`, `.xls`) - specify sheet index or name
@@ -139,18 +176,24 @@ The Input Data tab allows you to specify the source of your time series data and
 - Matlab data files (`.mat`) - specify table name (default: `inputDataTbl`)
 
 **Data Source Configuration**:
-- **File Path**: Browse and select your main dataset file using the file selection dialog
-- **Excel Sheet**: For Excel files, specify which sheet contains your data (can be sheet number or name)
-- **Table Name**: For MAT files, specify the variable name of the table containing your data
+- **File Path**: Browse and select your main dataset file using the file
+  selection dialog
+- **Excel Sheet**: For Excel files, specify which sheet contains your data (can
+  be sheet number or name)
+- **Table Name**: For MAT files, specify the variable name of the table
+  containing your data
 - **Low-Frequency Data**: Optional second dataset for mixed-frequency models
 
 **Data Requirements**:
 - Time series should be organized with dates in the first column
 - Variable names should be in the header row
 - Missing values should be represented as NaN or empty cells
-- Dates should follow Matlab-compatible formats (e.g., 'dd-mmm-yyyy', 'yyyy-mm-dd')
+- Dates should follow Matlab-compatible formats (e.g., 'dd-mmm-yyyy',
+  'yyyy-mm-dd')
 
-**Transformations**: The interface allows you to define new transformed variables that will be calculated from your input data, such as growth rates, differences, or ratios.
+**Transformations**: The interface allows you to define new transformed
+variables that will be calculated from your input data, such as growth rates,
+differences, or ratios.
 
 ## Meta Information
 
@@ -159,7 +202,9 @@ and documentation settings.
 
 ## Dummy Observations
 
-Dummy observations allow you to incorporate prior beliefs and additional constraints into your VAR model. The GUI provides several types of dummy variable specifications:
+Dummy observations allow you to incorporate prior beliefs and additional
+constraints into your VAR model. The GUI provides several types of dummy
+variable specifications:
 
 **Available Dummy Types**:
 
@@ -180,19 +225,24 @@ Dummy observations allow you to incorporate prior beliefs and additional constra
 
 **Long-Run Constraints**: 
 - Specify long-run relationships between variables
-- Implemented through a table interface where you can define coefficient constraints
-- Useful for incorporating theoretical restrictions on steady-state relationships
+- Implemented through a table interface where you can define coefficient
+  constraints
+- Useful for incorporating theoretical restrictions on steady-state
+  relationships
 
 For each dummy type, you can configure:
 - Whether to include the dummy observations
 - Specific parameter values controlling the tightness of the constraints
 - Variable-specific settings where applicable
 
-The GUI provides interactive table editors for more complex dummy specifications, accessible through dedicated table editing interfaces.
+The GUI provides interactive table editors for more complex dummy
+specifications, accessible through dedicated table editing interfaces.
 
 ## Structural Identification
 
-Structural identification transforms your reduced-form VAR into a structural VAR (SVAR) by imposing restrictions that allow economic interpretation of shocks. The GUI offers several identification strategies:
+Structural identification transforms your reduced-form VAR into a structural VAR
+(SVAR) by imposing restrictions that allow economic interpretation of shocks.
+The GUI offers several identification strategies:
 
 **Available Identification Methods**:
 
@@ -204,7 +254,8 @@ Structural identification transforms your reduced-form VAR into a structural VAR
 **Cholesky (Triangular) Identification**: 
 - Uses recursive identification through Cholesky decomposition
 - Assumes a specific causal ordering of variables
-- Variables ordered first are assumed to affect all subsequent variables contemporaneously
+- Variables ordered first are assumed to affect all subsequent variables
+  contemporaneously
 - Simple and commonly used, but ordering assumptions can be strong
 
 **Instant Zero Restrictions**: 
@@ -215,8 +266,10 @@ Structural identification transforms your reduced-form VAR into a structural VAR
 
 **Inequality (Sign) Restrictions**: 
 - Impose sign restrictions on impulse response functions
-- Specify that certain shocks must have positive or negative effects on specific variables
-- Useful for identifying shocks based on economic intuition (e.g., demand vs. supply shocks)
+- Specify that certain shocks must have positive or negative effects on
+  specific variables
+- Useful for identifying shocks based on economic intuition (e.g., demand vs.
+  supply shocks)
 - Implemented using Bayesian methods with multiple draws
 
 **Generalized Restrictions**: 
@@ -225,7 +278,8 @@ Structural identification transforms your reduced-form VAR into a structural VAR
 - Can combine zero restrictions, sign restrictions, and magnitude restrictions
 - Requires advanced knowledge of SVAR identification theory
 
-For identification methods involving tables (zero restrictions, sign restrictions), the GUI provides:
+For identification methods involving tables (zero restrictions, sign
+restrictions), the GUI provides:
 - Interactive table editors accessible via "Open Table" buttons
 - Automatic validation of restriction matrices
 - Integration with Matlab's built-in table editing capabilities
@@ -237,7 +291,8 @@ Each identification method has specific parameter settings that control:
 
 ## Tasks to Execute
 
-This section allows you to specify which analytical tasks should be performed after model estimation. The GUI organizes tasks into logical categories:
+This section allows you to specify which analytical tasks should be performed
+after model estimation. The GUI organizes tasks into logical categories:
 
 **Core Estimation Tasks**:
 
@@ -293,13 +348,17 @@ For each task, you can configure:
 - Output format and visualization options
 - Specific parameters relevant to each analysis type
 
-The conditional forecast task requires additional setup through table interfaces for:
+The conditional forecast task requires additional setup through table interfaces
+for:
 - **Conditioning Data**: Values that some variables are constrained to follow
-- **Conditioning Plan**: Specification of which variables are conditioned and in which periods
+- **Conditioning Plan**: Specification of which variables are conditioned and
+  in which periods
 
 ## Matlab Script
 
-The final tab displays the complete Matlab script that implements all your model specifications and analytical choices. This section provides full transparency into what the GUI has configured:
+The final tab displays the complete Matlab script that implements all your
+model specifications and analytical choices. This section provides full
+transparency into what the GUI has configured:
 
 **Script Generation Process**:
 The GUI uses the `+scripter` package to automatically generate code that:
@@ -355,7 +414,10 @@ The GUI uses the `+scripter` package to automatically generate code that:
 - Include all necessary function dependencies
 - Create portable analysis packages
 
-The generated script serves as both a complete implementation of your analysis and a learning tool for understanding how to use the BEAR Toolbox programmatically. You can use it as a starting point for more advanced customizations or as a template for similar analyses.
+The generated script serves as both a complete implementation of your analysis
+and a learning tool for understanding how to use the BEAR Toolbox
+programmatically. You can use it as a starting point for more advanced
+customizations or as a template for similar analyses.
 
 ---
 
@@ -365,19 +427,26 @@ documented step-by-step.*
 
 ## Details of the GUI
 
-The GUI operates as a form-based interface that generates Matlab scripts using the BEAR Toolbox. Key technical details:
+The GUI operates as a form-based interface that generates Matlab scripts using
+the BEAR Toolbox. Key technical details:
 
-**Architecture**: The GUI uses JSON configuration files stored in `forms/` subdirectories to define interface elements. Each tab corresponds to a specific aspect of VAR model configuration.
+**Architecture**: The GUI uses JSON configuration files stored in `forms/`
+subdirectories to define interface elements. Each tab corresponds to a specific
+aspect of VAR model configuration.
 
-**File Management**: When you run `gui.start`, it recreates local configuration files in your working directory:
+**File Management**: When you run `gui.start`, it recreates local configuration
+files in your working directory:
 - `forms/`: JSON files containing your current settings
 - `tables/`: Spreadsheet-like data for restrictions and conditioning
 - `html/`: Generated web interface files
 
-**Script Generation**: The GUI assembles your choices into a complete Matlab script using the `+scripter` package functions. This includes:
+**Script Generation**: The GUI assembles your choices into a complete Matlab
+script using the `+scripter` package functions. This includes:
 - Data loading and preprocessing code
 - Model estimation setup
 - Task execution commands
 - Output and visualization specifications
 
-**Web Interface**: The GUI opens in Matlab's built-in web browser, allowing for a modern HTML-based interface while maintaining integration with the Matlab environment.
+**Web Interface**: The GUI opens in Matlab's built-in web browser, allowing for
+a modern HTML-based interface while maintaining integration with the Matlab
+environment.
