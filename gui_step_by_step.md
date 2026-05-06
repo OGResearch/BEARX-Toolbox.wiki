@@ -16,51 +16,32 @@
 
 ## Introduction
 
-The BEAR Toolbox Graphical User Interface provides an intuitive way to
-configure various vector autoregressive (VAR) models by allowing users to
-select the type of model, input data, tasks to execute, identification schemes,
-and other specifications through an easy-to-use interface. The GUI then
-auto-generates the corresponding Matlab script using the BEARX Toolbox, which
-can be opened, viewed, executed, and even edited by the user.
+The BEAR Toolbox GUI provides an intuitive way to configure vector
+autoregressive (VAR) models — you select the type of model, input data, tasks
+to execute, identification schemes, and other specifications, and the GUI
+auto-generates the corresponding Matlab script. The generated script can then
+be opened, viewed, executed, and edited in Matlab.
 
-BEARX is an extended new version of the original BEAR Toolbox (version 5). It
-adds a new CLI (command-line interface, a text-based way to work with the
-toolbox by typing commands) and a new GUI, while the original BEAR remains
-available as before.
+BEARX is an extended version of the original BEAR Toolbox (version 5), adding
+a new CLI (command-line interface) and a new GUI while keeping the original
+BEAR available as before.
 
-Importantly, the GUI does not run anything behind the scenes but works as a
-white (or glass) box where users can learn from the generated script. This
-transparent approach allows users to understand exactly what code is being
-executed and serves as an educational tool for learning VAR modeling with the
-BEARX Toolbox.
+Importantly, the GUI does not run anything behind the scenes — it works as a
+glass box where you can inspect and learn from the generated script. This
+transparency means you always know exactly what code will be executed, making
+the GUI useful as both a practical tool and an educational resource.
 
-The GUI follows a logical progression: **first you must select your
-reduced-form estimator** (as this choice determines what options are available
-in other tabs), then specify your data and meta information, configure dummy
-observations and identification, define tasks to execute, and finally generate
-a Matlab script that implements your complete model specification and can be
-customized as needed.
+The GUI follows a logical progression: select your reduced-form estimator
+first (as this determines what options appear in other tabs), then specify your
+data and model information, configure dummy observations and identification,
+define tasks to execute, and finally generate a Matlab script that implements
+your complete model specification.
 
 ## Getting Started
 
-Before using the BEAR GUI, you need to set up a dedicated workspace for your
-model:
-
-You also need to make sure the following three toolbox folders are on the
-Matlab path (this will be automated in a later version):
-
-- `bearx-toolbox/tbx/bear`
-- `bearx-toolbox/tbx/bearing`
-- `bearx-toolbox/tbx/gui`
-
-Here, `bearx-toolbox` refers to the location where the toolbox was installed.
-In Matlab, add these folders to the path using:
-
-```matlab
-addpath your/path/to/bearx-toolbox/tbx/bear
-addpath your/path/to/bearx-toolbox/tbx/bearing
-addpath your/path/to/bearx-toolbox/tbx/gui
-```
+Before using the BEAR GUI, make sure you have completed the
+[initial setup](setting_things_up), including cloning the repositories and
+adding the BEARX Toolbox to the Matlab path.
 
 1. **Create a Model Folder**: Create a new folder where all your model files,
    settings, and outputs will be stored. This folder will serve as your
@@ -91,15 +72,15 @@ The BEAR GUI home page provides an overview of the workflow and navigation
 between different configuration tabs. The interface is organized into a logical
 sequence that guides you through the complete model setup process.
 
-**IMPORTANT: Start with the Reduced-Form Estimation tab first**, as your choice
-of estimator affects what options are available and required in the other tabs.
+**Note:** Start with the Reduced-Form Estimation tab, as your choice of
+estimator affects what options are available in the other tabs.
 
 The tab sequence follows this order:
 
-- **Reduced-Form Estimation**: Select and configure the VAR model type (MUST
-  BE DONE FIRST)
+- **Reduced-Form Estimation**: Select and configure the VAR model type (do
+  this first)
 - **Input Data**: Configure your time series dataset and data sources
-- **Meta Information**: Define project metadata and output settings
+- **Meta Information**: Define variable names, VAR order, and estimation span
 - **Dummy Observations**: Set up prior information and dummy variables
 - **Structural Identification**: Choose identification schemes for structural
   analysis
@@ -109,18 +90,16 @@ The tab sequence follows this order:
 Each tab contains forms that are automatically populated with default values
 and can be modified according to your analysis needs. The GUI maintains your
 settings across sessions when using `gui.resume` instead of `gui.start`. Each
-tab has its own "Your notes" place where the user can store (permanently) their
-notes, comments, explanatory messages for other users of that model, etc.
-
+tab also includes a "Your notes" area where you can store permanent notes,
+comments, or explanatory messages for other users of the model.
 
 ## Reduced-Form Estimation
 
-**IMPORTANT: This should be your first step in configuring the GUI.** Your
-choice of reduced-form estimator determines what options are available and
+Your choice of reduced-form estimator determines what options are available and
 required in all other tabs (dummy observations, identification methods, and
-tasks).
+tasks), so this should be your first configuration step.
 
-This section allows you to select the estimation method for your VAR model.
+This tab allows you to select the estimation method for your VAR model.
 The BEAR Toolbox offers a comprehensive range of estimators organized into
 several categories:
 
@@ -156,14 +135,10 @@ several categories:
 - **MixedFrequency**: Mixed-frequency VAR for datasets with different sampling frequencies
 
 Once you select an estimator, additional configuration options specific to
-that method will become available in subsequent forms. More importantly, your
-estimator choice determines:
+that method will appear. Your estimator choice also determines:
 - Which dummy observation types are compatible and available
 - Which structural identification methods can be used
 - Which analytical tasks (forecasting, structural analysis) are possible
-
-For this reason, it's essential to select your estimator before configuring the
-other tabs.
 
 ## Input Data
 
@@ -197,14 +172,29 @@ differences, or ratios.
 
 ## Meta Information
 
-Define metadata for your analysis including model labels, output directories,
-and documentation settings.
+The Meta Information tab is where you define the core specification of your VAR
+model:
+
+- **Endogenous Variables**: Names of the variables to be modeled in the VAR
+  system (e.g. `GDP CPI UNEMP`). For panel estimators, you specify endogenous
+  concepts and unit names (countries, industries, etc.) separately.
+- **Exogenous Variables**: Names of any exogenous (predetermined) variables to
+  include in the model
+- **Structural Shocks**: Names for the structural shocks; if left empty,
+  default names are generated automatically
+- **Autoregressive Order**: The number of lags in the VAR model (default: 1)
+- **Intercept**: Whether to include a constant term in the model
+- **Estimation Span**: The date range for estimation, excluding initial
+  conditions needed for the lagged values; dates are entered in SDMX format
+  (e.g. `2000-Q1 2024-Q4` for quarterly data)
+- **Identification Horizon**: Number of periods for which shock responses
+  (impulse response functions) will be computed
 
 ## Dummy Observations
 
 Dummy observations allow you to incorporate prior beliefs and additional
-constraints into your VAR model. The GUI provides several types of dummy
-variable specifications:
+constraints into your VAR model. The available dummy observation types
+depend on the chosen reduced-form estimator:
 
 **Available Dummy Types**:
 
@@ -247,9 +237,8 @@ The GUI offers several identification strategies:
 **Available Identification Methods**:
 
 **No Identification**: 
-- Work only with reduced-form VAR results
-- Suitable when structural interpretation is not needed
-- Default option for purely forecasting applications
+- Use only reduced-form VAR results without structural interpretation
+- Default option, suitable for purely forecasting applications
 
 **Cholesky (Triangular) Identification**: 
 - Uses recursive identification through Cholesky decomposition
@@ -291,8 +280,8 @@ Each identification method has specific parameter settings that control:
 
 ## Tasks to Execute
 
-This section allows you to specify which analytical tasks should be performed
-after model estimation. The GUI organizes tasks into logical categories:
+This tab allows you to specify which analytical tasks should be performed
+after model estimation. Tasks are organized into the following categories:
 
 **Core Estimation Tasks**:
 
@@ -419,19 +408,13 @@ and a learning tool for understanding how to use the BEAR Toolbox
 programmatically. You can use it as a starting point for more advanced
 customizations or as a template for similar analyses.
 
----
-
-*This guide is designed to be expanded with detailed instructions for each
-section. Each tab contains specific settings and options that will be
-documented step-by-step.*
-
 ## Details of the GUI
 
 The GUI operates as a form-based interface that generates Matlab scripts using
 the BEAR Toolbox. Key technical details:
 
 **Architecture**: The GUI uses JSON configuration files stored in `forms/`
-subdirectories to define interface elements. Each tab corresponds to a specific
+subfolders to define interface elements.
 aspect of VAR model configuration.
 
 **File Management**: When you run `gui.start`, it recreates local configuration
